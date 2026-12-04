@@ -1,0 +1,103 @@
+<!-- ===== v2.5 สไตล์ ข นีออน: สนาม · กรอบการ์ด · หลังการ์ด · เอฟเฟกต์ ===== -->
+<style id="nbSkin">
+:root{--bkD0:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 178 240'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='70%25'%3E%3Cstop offset='0' stop-color='%231f3fa8'/%3E%3Cstop offset='.6' stop-color='%230d1a55'/%3E%3Cstop offset='1' stop-color='%23050a24'/%3E%3C/radialGradient%3E%3Cpattern id='p' width='18' height='18' patternUnits='userSpaceOnUse'%3E%3Cpath d='M9 1L17 9L9 17L1 9Z' fill='none' stroke='%236fd6ff' stroke-opacity='.35'/%3E%3C/pattern%3E%3ClinearGradient id='au' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff3c4'/%3E%3Cstop offset='.5' stop-color='%23e2b356'/%3E%3Cstop offset='1' stop-color='%237a5310'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='178' height='240' rx='10' fill='url(%23g)'/%3E%3Crect x='10' y='10' width='158' height='220' rx='7' fill='url(%23p)' stroke='%236fd6ff' stroke-width='2'/%3E%3Crect x='15' y='15' width='148' height='210' rx='5' fill='none' stroke='%236fd6ff' stroke-opacity='.4'/%3E%3Cg transform='translate(89 120) rotate(45)'%3E%3Crect x='-30' y='-30' width='60' height='60' rx='6' fill='url(%23au)' stroke='%23050a24' stroke-width='4'/%3E%3C/g%3E%3Ctext x='89' y='128' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='22' fill='%23050a24'%3EBOK%3C/text%3E%3C/svg%3E");
+ --bkL0:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 178'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='70%25'%3E%3Cstop offset='0' stop-color='%231f3fa8'/%3E%3Cstop offset='.6' stop-color='%230d1a55'/%3E%3Cstop offset='1' stop-color='%23050a24'/%3E%3C/radialGradient%3E%3Cpattern id='p' width='18' height='18' patternUnits='userSpaceOnUse'%3E%3Cpath d='M9 1L17 9L9 17L1 9Z' fill='none' stroke='%236fd6ff' stroke-opacity='.35'/%3E%3C/pattern%3E%3ClinearGradient id='au' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff3c4'/%3E%3Cstop offset='.5' stop-color='%23e2b356'/%3E%3Cstop offset='1' stop-color='%237a5310'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='240' height='178' rx='10' fill='url(%23g)'/%3E%3Crect x='10' y='10' width='220' height='158' rx='7' fill='url(%23p)' stroke='%236fd6ff' stroke-width='2'/%3E%3Cg transform='translate(120 89) rotate(45)'%3E%3Crect x='-26' y='-26' width='52' height='52' rx='6' fill='url(%23au)' stroke='%23050a24' stroke-width='4'/%3E%3C/g%3E%3Ctext x='120' y='96' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='19' fill='%23050a24'%3ELIFE%3C/text%3E%3C/svg%3E")}
+
+/* --- สนาม: แยกฝั่งด้วยสี + เส้นแบ่งกลาง --- */
+html body.nbB #bin #opp.side{background:linear-gradient(180deg,rgba(214,70,200,.20),rgba(214,70,200,.05))!important;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,120,230,.28)}
+html body.nbB #bin #me.side{background:linear-gradient(0deg,rgba(79,157,255,.24),rgba(79,157,255,.05))!important;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(111,214,255,.32)}
+html body.nbB #bin #mid{background:linear-gradient(90deg,transparent,rgba(111,214,255,.9) 20%,#fff 50%,rgba(111,214,255,.9) 80%,transparent) center/100% 2px no-repeat!important}
+html body.nbB.nbB.nbB #bin .zone .zl,html body.nbB.nbB.nbB #bin .lifecol .lifetag,html body.nbB.nbB.nbB #bin .dimtag,html body.nbB.nbB.nbB #bin .zone .capt{font:700 17px/25px 'Chakra Petch',sans-serif!important;letter-spacing:.06em!important;padding:0 7px!important;color:#e6f7ff!important;background:rgba(3,8,30,.82)!important;border:1px solid rgba(111,214,255,.55)!important;border-radius:5px!important;opacity:1!important}
+html body.nbB.nbB.nbB #bin #opp .zone .zl,html body.nbB.nbB.nbB #bin #opp .lifecol .lifetag,html body.nbB.nbB.nbB #bin #opp .zone .capt{border-color:rgba(255,120,230,.7)!important;color:#ffd6f6!important}
+html body.nbB.nbB.nbB #bin #opp .zone{--c:#ff6fd8;--b1:#5a165099;--b2:#2a0b30cc;--g:#ff4fd833;background:linear-gradient(var(--b1),var(--b2))!important;border-color:var(--c)!important}
+html body.nbB.nbB.nbB #bin #me .zone{--c:#6fd6ff;--b1:#0f3a8f88;--b2:#0a2466cc;--g:#2a8bff44;background:linear-gradient(var(--b2),var(--b1))!important;border-color:var(--c)!important}
+
+/* --- กรอบการ์ด: เพชรค่าร่าย · ป้ายชื่อ · โล่พลัง --- */
+html body.nbB .cf:not(.full){background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 72%,#fff) 0,var(--fc) 32%,color-mix(in srgb,var(--fc) 50%,#000) 100%)}
+html body.nbB:not(.cfr-silver):not(.cfr-gold):not(.cfr-neon):not(.cfr-holo) .cf{border-color:#0b1030}
+html body.nbB .cf:not(.full) .art{border-color:#e2b356!important;border-width:max(1px,calc(var(--cw,100px)/55))!important;background-color:rgba(5,10,36,.35)}
+html body.nbB .cf .top{position:relative;z-index:3}
+html body.nbB .cf .cost{display:grid;place-items:center;min-width:1.75em;height:1.75em;padding:0!important;border:0!important;border-radius:0!important;color:#1a1206!important;font-weight:900!important;
+ background:linear-gradient(135deg,#fff3c4,#e2b356 50%,#7a5310)!important;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+html body.nbB .cf:not(.full) .nm{background:linear-gradient(180deg,#1b2350,#070b24)!important;color:#ffe7a6!important;border:max(1px,calc(var(--cw,100px)/70)) solid #e2b356!important;border-radius:.35em!important;text-align:center}
+html body.nbB .cf .pw{border:0!important;border-radius:0!important;padding:.05em .5em .3em!important;color:#1a1206!important;min-width:1.7em;text-align:center;
+ background:linear-gradient(180deg,#fff3c4,#e2b356 55%,#7a5310)!important;clip-path:polygon(50% 0,100% 14%,93% 68%,50% 100%,7% 68%,0 14%)}
+html body.nbB .cf.r12Up .pw{background:linear-gradient(180deg,#ffb3a0,#e04a35 55%,#7a1508)!important;color:#fff!important}
+html body.nbB .cf.r12Dn .pw{background:linear-gradient(180deg,#b9dcff,#3d7fe0 55%,#0e2f78)!important;color:#fff!important}
+html body.nbB .cf:not(.full) .sub{background:#070b24!important;color:#9fe4ff!important;border-color:#6fd6ff!important}
+html body.nbB .cf .tx{border-color:rgba(11,16,48,.6)!important}
+
+/* --- เอฟเฟกต์ใหม่ --- */
+.nbRing{position:fixed;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:4px solid #6fd6ff;box-shadow:0 0 18px #6fd6ff,inset 0 0 12px #6fd6ff;pointer-events:none;z-index:9000}
+.nbSpk{position:fixed;width:7px;height:7px;margin:-3px;border-radius:50%;background:#e9fbff;box-shadow:0 0 10px #6fd6ff,0 0 4px #fff;pointer-events:none;z-index:9001}
+.nbEmb{position:fixed;width:6px;height:6px;margin:-3px;border-radius:50%;background:#ffb057;box-shadow:0 0 10px #ff5a1f;pointer-events:none;z-index:9001}
+.nbBurn{position:fixed;pointer-events:none;z-index:8999;border-radius:8px;background:radial-gradient(ellipse at 50% 80%,rgba(255,160,60,.9),rgba(255,60,30,.5) 45%,transparent 70%)}
+.nbDmg{position:fixed;pointer-events:none;z-index:9002;font:900 34px/1 "Chakra Petch","Kanit",sans-serif;color:#ff5a78;-webkit-text-stroke:5px #12031a;paint-order:stroke;white-space:nowrap;transform:translate(-50%,-50%)}
+.nbDmg.op{color:#ff8bf0}
+.nbVig{position:fixed;inset:0;pointer-events:none;z-index:8998;box-shadow:inset 0 0 160px 30px rgba(255,40,80,.75)}
+html body.nbB .phases button.nbPh,html body.nbB #hoPhase.nbPh{animation:nbPh .7s ease-out}
+@keyframes nbPh{0%{box-shadow:0 0 0 0 rgba(111,214,255,.95);filter:brightness(1.8)}100%{box-shadow:0 0 0 14px rgba(111,214,255,0);filter:none}}
+html body.nbB #hoMe .hoLP.nbLP,html body.nbB .hoLP.hoOp.nbLP{animation:nbLP .6s ease-out}
+@keyframes nbLP{0%,100%{transform:none}30%{transform:scale(1.35);filter:drop-shadow(0 0 10px #ff5a78) brightness(1.4)}}
+@media (prefers-reduced-motion:reduce){.nbRing,.nbSpk,.nbEmb,.nbBurn,.nbVig{display:none}}
+</style>
+<script id="nbFx">
+(()=>{
+  document.body.classList.add('nbB');
+  const on=()=>{try{return typeof fx2On==='function'?fx2On():!document.hidden}catch(e){return false}};
+  const rich=()=>{try{return typeof hoS==='undefined'||hoS.fx!=='low'}catch(e){return true}};
+  const fast=()=>{try{return (window.RHSPD||1)>=3}catch(e){return false}};
+  const add=(cls,css)=>{const d=document.createElement('div');d.className=cls;Object.assign(d.style,css);document.body.appendChild(d);return d};
+  const anim=(d,kf,o)=>{const a=d.animate(kf,o);a.onfinish=()=>d.remove();setTimeout(()=>d.remove(),(o.duration||600)+(o.delay||0)+300);return a};
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  // ลงการ์ด: วงแหวนนีออน + ประกาย
+  function summon(r){
+    const x=r.left+r.width/2,y=r.top+r.height/2;
+    anim(add('nbRing',{left:x+'px',top:y+'px'}),[{transform:'scale(.3)',opacity:1},{transform:'scale(4.2)',opacity:0}],{duration:650,easing:'ease-out'});
+    if(!rich())return;
+    for(let i=0;i<12;i++){const a=rnd()*Math.PI*2,d=r.width*(.55+rnd()*.6);
+      anim(add('nbSpk',{left:x+'px',top:y+'px'}),[{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.4)`,opacity:0}],{duration:600+rnd()*300,delay:i*12,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'})}
+  }
+  // การ์ดถูกทำลาย: ไฟลุกแล้วถ่านลอยขึ้น
+  function burn(r){
+    anim(add('nbBurn',{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'}),[{opacity:0,transform:'scaleY(.4)',transformOrigin:'50% 100%'},{opacity:1,transform:'scaleY(1)',offset:.3},{opacity:0,transform:'scaleY(1.3) translateY(-10%)'}],{duration:800,easing:'ease-out'});
+    if(!rich())return;
+    for(let i=0;i<14;i++){const x=r.left+r.width*(.15+rnd()*.7),y=r.top+r.height*(.4+rnd()*.5);
+      anim(add('nbEmb',{left:x+'px',top:y+'px'}),[{transform:'translate(0,0)',opacity:1},{transform:`translate(${(rnd()-.5)*40}px,${-60-rnd()*80}px) scale(.3)`,opacity:0}],{duration:900+rnd()*500,delay:i*25,easing:'ease-out',fill:'backwards'})}
+  }
+  // เสียไลฟ์: ตัวเลขเด้ง + ขอบจอแดง (เฉพาะฝั่งเรา)
+  function lifeLoss(o,n){
+    const col=document.querySelector(`#${o===0?'me':'opp'} .lifecol`);const r=col&&col.getBoundingClientRect();
+    if(r&&r.width){const d=add('nbDmg'+(o?' op':''),{left:(r.left+r.width/2)+'px',top:(r.top+r.height*.35)+'px'});d.textContent=`−${n} LIFE`;
+      anim(d,[{opacity:0,transform:'translate(-50%,-20%) scale(.5)'},{opacity:1,transform:'translate(-50%,-50%) scale(1.2)',offset:.2},{opacity:1,transform:'translate(-50%,-80%) scale(1)',offset:.7},{opacity:0,transform:'translate(-50%,-120%) scale(1)'}],{duration:1300,easing:'ease-out'})}
+    if(o===0)anim(add('nbVig',{}),[{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:750,easing:'ease-out'});
+    document.querySelectorAll(o===0?'#hoMe .hoLP':'.hoLP.hoOp').forEach(e=>{e.classList.remove('nbLP');void e.offsetWidth;e.classList.add('nbLP')});
+  }
+  function phasePulse(){document.querySelectorAll('.phases button.cur,#hoPhase').forEach(e=>{e.classList.remove('nbPh');void e.offsetWidth;e.classList.add('nbPh')})}
+  const lifeLeft=o=>{const t=document.querySelector(`#${o===0?'me':'opp'} .lifetag`);const m=t&&/(\d+)\s*\//.exec(t.textContent);return m?+m[1]:null};
+  let P=null;
+  function snap(){
+    const s={G,turn:G.turn,ph:G.phase,cur:G.cur,av:[new Set(),new Set()],rect:new Map(),life:[lifeLeft(0),lifeLeft(1)]};
+    G.p.forEach((p,o)=>p.av.forEach((a,i)=>{s.av[o].add(a);const el=typeof fxElIdx==='function'&&fxElIdx(o,i);if(el){const r=el.getBoundingClientRect();if(r.width)s.rect.set(a,r)}}));
+    return s;
+  }
+  function after(){
+    if(typeof G==='undefined'||!G||!G.p)return;
+    const S=snap(),Q=P;P=S;
+    if(!Q||Q.G!==S.G||S.turn<Q.turn||G.phase==='mulligan')return;
+    if(!on()||fast())return;
+    for(const o of [0,1]){
+      S.av[o].forEach(a=>{if(!Q.av[o].has(a)&&!Q.av[1-o].has(a)){const el=fxEl(o,a);if(el)setTimeout(()=>{const r=el.isConnected?el.getBoundingClientRect():S.rect.get(a);if(r&&r.width)summon(r)},420)}});
+      Q.av[o].forEach(a=>{if(!S.av[o].has(a)&&!S.av[1-o].has(a)){const r=Q.rect.get(a);if(r)burn(r)}});
+      if(Q.life[o]!=null&&S.life[o]!=null&&S.life[o]<Q.life[o])setTimeout(()=>lifeLoss(o,Q.life[o]-S.life[o]),250);
+    }
+    if(S.ph!==Q.ph||S.cur!==Q.cur)setTimeout(phasePulse,60);
+  }
+  if(typeof render==='function'){
+    const _r=render;
+    render=async function(...a){const v=await _r.apply(this,a);try{after()}catch(e){}return v};
+  }
+  setInterval(()=>{try{after()}catch(e){}},150);
+  window.nbFx={summon,burn,lifeLoss,phasePulse};
+})();
+</script>
