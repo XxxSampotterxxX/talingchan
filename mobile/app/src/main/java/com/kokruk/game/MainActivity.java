@@ -59,7 +59,8 @@ public class MainActivity extends Activity {
 
     private WebView web;
     private long lastBack = 0;
-    private boolean checked = false;
+    private boolean checked = false, asking = false;
+    private long lastCheck = 0;
     private String pendingApkUrl = null, pendingApkName = null;
     private final Handler h = new Handler(Looper.getMainLooper());
 
@@ -170,6 +171,8 @@ public class MainActivity extends Activity {
 
     // ---------------- อัพเดต ----------------
     private void checkUpdate() {
+        if (asking || pendingApkUrl != null) return;
+        lastCheck = System.currentTimeMillis();
         new Thread(() -> {
             try {
                 JSONObject j = new JSONObject(httpText(OTA));
@@ -179,7 +182,7 @@ public class MainActivity extends Activity {
                 final String gameUrl = j.optString("gameUrl", ""), apkUrl = j.optString("apkUrl", "");
                 final long gameSize = j.optLong("gameSize", 0), apkSize = j.optLong("apkSize", 0);
                 runOnUiThread(() -> {
-                    if (isFinishing()) return;
+                    if (isFinishing() || asking) return;
                     if (apk > appVer() && !apkUrl.isEmpty()) askApk(apkName, name, notes, apkUrl, apkSize);
                     else if (game > gameVer() && !gameUrl.isEmpty()) askGame(game, name, notes, gameUrl, gameSize);
                 });
@@ -195,7 +198,9 @@ public class MainActivity extends Activity {
                 .setMessage((notes.isEmpty() ? "" : notes + "\n\n") + "อัพเดตในแอปได้เลย ไม่ต้องติดตั้งใหม่" + mb(size))
                 .setPositiveButton("อัพเดตเลย", (d, w) -> downloadGame(ver, name, url))
                 .setNegativeButton("ภายหลัง", null)
+                .setOnDismissListener(d -> asking = false)
                 .show();
+        asking = true;
     }
 
     private void askApk(String apkName, String name, String notes, String url, long size) {
@@ -204,7 +209,9 @@ public class MainActivity extends Activity {
                 .setMessage((notes.isEmpty() ? "" : notes + "\n\n") + "ดาวน์โหลดแล้วกด \"ติดตั้ง\" ทับของเดิมได้เลย ข้อมูลและความคืบหน้าไม่หาย" + mb(size))
                 .setPositiveButton("อัพเดตเลย", (d, w) -> startApk(url, apkName))
                 .setNegativeButton("ภายหลัง", null)
+                .setOnDismissListener(d -> asking = false)
                 .show();
+        asking = true;
     }
 
     private interface Prog { void set(long done, long total); }
@@ -385,6 +392,9 @@ public class MainActivity extends Activity {
             String u = pendingApkUrl, n = pendingApkName;
             pendingApkUrl = null;
             downloadApk(u, n);
+        } else if (checked && System.currentTimeMillis() - lastCheck > 15 * 60 * 1000L) {
+            // กลับเข้าแอปที่เปิดค้างไว้ -> เช็กอัพเดตอีกครั้ง (เดิมเช็กแค่ตอนเปิดแอปครั้งแรก)
+            h.postDelayed(this::checkUpdate, 1500);
         }
     }
 
