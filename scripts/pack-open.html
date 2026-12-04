@@ -1,0 +1,168 @@
+<!-- pk:start -->
+<style>
+/* ===== เปิดซองการ์ด: เลือกชุดจากรูปกล่อง แล้วสุ่มการ์ดของชุดนั้น ===== */
+#sPack{--pkGold:#ffd86b;--pkCy:#35e0ff;padding-bottom:28px}
+#sPack .pkLead{color:#dfefff;font-size:14px;margin:0 0 12px;padding:0 36px}
+#sPack .pkGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:0 36px 24px}
+#sPack .pkBx{font:inherit;color:#fff;background:linear-gradient(#10286b,#0b1a4a);border:2px solid #35e0ff66;border-radius:14px;padding:10px 8px;display:grid;gap:3px;justify-items:center;align-content:start;cursor:pointer;text-align:center;transition:transform .15s,border-color .15s,box-shadow .15s}
+#sPack .pkBx:hover,#sPack .pkBx:focus-visible{transform:translateY(-4px);border-color:var(--pkGold);box-shadow:0 8px 22px #0008,0 0 0 2px #ffd86b55;outline:none}
+#sPack .pkBx img{width:100%;height:170px;object-fit:contain;filter:drop-shadow(0 6px 8px #0009)}
+#sPack .pkBx b{font-size:15px;color:#7defff}
+#sPack .pkBx small{font-size:12px;line-height:1.2;color:#dfefff;min-height:2.4em}
+#sPack .pkBx i{font-style:normal;font-size:11px;color:#9ab}
+#sPack .pkOpen{display:none;flex-direction:column;align-items:center;gap:14px;padding:0 16px}
+#sPack.opening .pkGrid,#sPack.opening .pkLead{display:none}
+#sPack.opening .pkOpen{display:flex}
+#sPack .pkHead{display:flex;align-items:center;gap:12px;color:#fff}
+#sPack .pkHead b{font-size:20px;color:var(--pkGold)}
+#sPack .pkHead small{font-size:14px;color:#dfefff}
+#sPack .pkStage{position:relative;min-height:var(--pkH,300px);width:100%;display:flex;align-items:center;justify-content:center}
+#sPack .pkBig,#sPack .pkC{border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;transform-origin:center}
+#sPack .pkBig{position:relative;height:var(--pkH,300px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0!important;min-width:0}
+#sPack .pkBig:hover{transform:none}
+#sPack .pkBig img{height:100%;width:auto;max-width:80vw;object-fit:contain;filter:drop-shadow(0 12px 26px #000c) drop-shadow(0 0 18px #35e0ff55);animation:pkBob 2.6s ease-in-out infinite}
+#sPack .pkBig::after{content:"";position:absolute;inset:-20%;background:radial-gradient(closest-side,#ffd86b44,transparent 70%);z-index:-1;animation:pkGlow 2.6s ease-in-out infinite}
+#sPack .pkBig.shake img{animation:pkShake .55s linear both}
+#sPack .pkBig.gone{animation:pkPop .35s ease-in both;pointer-events:none}
+#sPack .pkFlash{position:fixed;inset:0;background:radial-gradient(circle,#fff,#ffd86b88 40%,transparent 75%);opacity:0;pointer-events:none;z-index:60}
+#sPack .pkFlash.on{animation:pkFl .6s ease-out both}
+#sPack .pkRow{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--pkG,14px);max-width:100%}
+#sPack .pkC{width:var(--pkW,150px);aspect-ratio:5/7;perspective:900px;cursor:pointer;opacity:0;transform:translateY(40px) scale(.7);animation:pkIn .45s cubic-bezier(.2,1.4,.4,1) forwards;border:0;background:none;padding:0;font:inherit}
+#sPack .pkIn{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.3,.5,1)}
+#sPack .pkC.up .pkIn{transform:rotateY(180deg)}
+#sPack .pkF,#sPack .pkB{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px}
+#sPack .pkF{transform:rotateY(180deg)}
+#sPack .pkF .cf{margin:0}
+#sPack .pkB{background:linear-gradient(135deg,#0b1a4a,#1d3d9a 50%,#0b1a4a);border:3px solid var(--pkGold);display:grid;place-items:center;box-shadow:0 6px 16px #0009;overflow:hidden}
+#sPack .pkB img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;filter:blur(1px)}
+#sPack .pkB span{position:relative;font-family:"Cinzel",serif;font-weight:900;color:var(--pkGold);font-size:calc(var(--pkW,150px)*.16);text-shadow:0 2px 0 #000;letter-spacing:1px}
+#sPack .pkC:hover .pkB,#sPack .pkC:focus-visible .pkB{box-shadow:0 0 0 3px #fff,0 0 22px #ffd86b}
+#sPack .pkC:focus-visible{outline:none}
+#sPack .pkC.rare .pkF::after{content:attr(data-r);position:absolute;top:-10px;right:-8px;background:linear-gradient(#ffe9a0,#e0a72a);color:#3a2300;font-weight:900;font-size:12px;border:2px solid #fff;border-radius:10px;padding:1px 7px;box-shadow:0 0 12px #ffd86b}
+#sPack .pkC.rare.up .pkF{animation:pkRare 1.4s ease-in-out .5s infinite;border-radius:10px}
+#sPack .pkBar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#sPack .pkBar button{min-width:150px}
+#sPack .pkBar .pkGo{font-size:18px;padding:10px 34px}
+#sPack .pkNote{font-size:12px;color:#9ab;text-align:center;margin:0}
+@keyframes pkBob{50%{transform:translateY(-8px)}}
+@keyframes pkGlow{50%{opacity:.55}}
+@keyframes pkShake{0%,100%{transform:none}15%{transform:rotate(-6deg) scale(1.03)}30%{transform:rotate(6deg) scale(1.06)}45%{transform:rotate(-8deg) scale(1.08)}60%{transform:rotate(8deg) scale(1.1)}80%{transform:rotate(-4deg) scale(1.14)}}
+@keyframes pkPop{to{transform:scale(1.5);opacity:0}}
+@keyframes pkFl{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+@keyframes pkIn{to{opacity:1;transform:none}}
+@keyframes pkRare{0%,100%{box-shadow:0 0 6px 1px #ffd86b}50%{box-shadow:0 0 22px 6px #ffd86b}}
+@media (max-width:820px){
+  #sPack .pkLead,#sPack .pkGrid{padding-left:12px;padding-right:12px}
+  #sPack .pkGrid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+  #sPack .pkBx img{height:120px}
+  #sPack .pkBar button{min-width:0;padding:8px 14px}
+  #sPack .pkBar .pkGo{font-size:16px;padding:8px 22px}
+  #sPack .pkHead b{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){#sPack *{animation:none!important;transition:none!important}#sPack .pkC{opacity:1;transform:none}}
+</style>
+<script>
+(function(){
+  if(typeof BOXIMG==='undefined'||typeof POOL==='undefined')return;
+  const PK_N=6;                       // การ์ดต่อซอง
+  const PK_RARE=0.25;                 // โอกาสได้ใบลายพิเศษ (ใบสุดท้ายของซอง)
+  const RORD=['SCR','UR','CBR','SR','PR'];
+  const setOf=c=>c.print.split('-')[0];
+  const bySet={};POOL.forEach(c=>{const s=setOf(c);(bySet[s]=bySet[s]||[]).push(c)});
+  // เฉพาะชุดที่มีทั้งรูปกล่องและการ์ดในเกม เรียงตามลำดับเดียวกับหน้าจัดเด็ค
+  const sets=Object.keys(BOXIMG).filter(s=>bySet[s]&&bySet[s].length).sort((a,b)=>{
+    const g=s=>/^SD/.test(s)?0:/^BT/.test(s)?1:/^KD/.test(s)?2:3;return g(a)-g(b)||(a<b?-1:1)});
+  const nm=s=>(typeof SETNM!=='undefined'&&SETNM[s])||s;
+  const H=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+  // ---- หน้าจอ ----
+  const sec=document.createElement('section');sec.className='screen';sec.id='sPack';
+  sec.innerHTML=`<div class="hmTop"><button id="pkBack" type="button">‹ กลับ</button><div class="rhTt"><small>OPEN PACK</small><h2>เปิดซอง</h2></div><b class="rhLogoR">BATTLE OF KOKRUK</b></div>
+<p class="pkLead">เลือกกล่องการ์ดที่อยากเปิด ในซองมีการ์ด ${PK_N} ใบจากชุดนั้น และมีลุ้นได้ใบลายพิเศษ</p>
+<div class="pkGrid" id="pkGrid">${sets.map(s=>`<button class="pkBx" type="button" data-set="${s}"><img src="${BOXIMG[s]}" alt="กล่อง ${s}" loading="lazy"><b>${s}</b><small>${H(nm(s))}</small><i>${bySet[s].length} ใบในชุด</i></button>`).join('')}</div>
+<div class="pkOpen" id="pkOpen">
+  <div class="pkHead"><b id="pkSet"></b><small id="pkName"></small></div>
+  <div class="pkStage" id="pkStage"></div>
+  <div class="pkBar" id="pkBar"></div>
+  <p class="pkNote" id="pkNote"></p>
+</div>
+<div class="pkFlash" id="pkFlash"></div>`;
+  const anchor=document.getElementById('sDeck')||document.querySelector('.screen:last-of-type');
+  anchor.parentNode.insertBefore(sec,anchor.nextSibling);
+  const $p=id=>document.getElementById(id);
+  let cur=null,busy=false;
+
+  function sizes(){
+    const w=innerWidth,h=innerHeight,small=w<=820;
+    const gap=small?8:14,perRow=(w<560)?3:PK_N;
+    const rows=Math.ceil(PK_N/perRow);
+    const byW=Math.floor((Math.min(w,1500)-(small?24:120)-gap*(perRow-1))/perRow);
+    const byH=Math.floor(((h-(small?150:260))/rows)*5/7);
+    const cw=Math.max(70,Math.min(210,byW,byH));
+    sec.style.setProperty('--pkW',cw+'px');sec.style.setProperty('--pkG',gap+'px');
+    sec.style.setProperty('--pkH',Math.max(150,Math.min(440,h-(small?170:260),w*1.15))+'px');
+    return cw;
+  }
+  function pick(s){
+    const all=bySet[s],np=all.filter(c=>c.type!=='Life'),pool=np.length>=PK_N?np:all;
+    let rare=null;
+    if(typeof ALTS!=='undefined'&&Math.random()<PK_RARE){
+      const opts=[];RORD.forEach(r=>(ALTS[r]||[]).forEach(p=>{const c=all.find(x=>x.print===p);if(c)opts.push({c,r})}));
+      if(opts.length)rare=opts[Math.floor(Math.random()*opts.length)];
+    }
+    const out=[],used=new Set(rare?[rare.c.print]:[]),need=rare?PK_N-1:PK_N;
+    while(out.length<need){const c=pool[Math.floor(Math.random()*pool.length)];if(used.has(c.print)&&used.size<pool.length)continue;used.add(c.print);out.push({c,r:''})}
+    if(rare)out.push(rare);
+    return out;
+  }
+  function bar(btns){$p('pkBar').innerHTML=btns.map(([id,t,cls])=>`<button type="button" id="${id}" class="${cls||''}">${t}</button>`).join('')}
+  function sealed(s){
+    cur=s;busy=false;sec.classList.add('opening');sizes();
+    $p('pkSet').textContent=s;$p('pkName').textContent=nm(s);
+    $p('pkStage').innerHTML=`<button type="button" class="pkBig" id="pkBig" aria-label="เปิดซอง ${s}"><img src="${BOXIMG[s]}" alt="กล่อง ${s}"></button>`;
+    bar([['pkTear','ฉีกซอง!','red pkGo'],['pkOther','‹ เลือกชุดอื่น']]);
+    $p('pkNote').textContent='กดที่กล่องหรือปุ่ม "ฉีกซอง!" เพื่อเปิด';
+    $p('pkBig').onclick=tear;$p('pkTear').onclick=tear;$p('pkOther').onclick=gallery;
+    setTimeout(()=>{try{$p('pkTear').focus({preventScroll:true})}catch(e){}},50);
+    try{if(typeof loadPack==='function')loadPack(s)}catch(e){}
+  }
+  function tear(){
+    if(busy)return;busy=true;const big=$p('pkBig');big.classList.add('shake');
+    try{if(typeof sfx==='function')sfx('whoosh')}catch(e){}
+    setTimeout(()=>{const f=$p('pkFlash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');big.classList.add('gone')},520);
+    setTimeout(()=>reveal(pick(cur)),820);
+  }
+  function reveal(list){
+    const cw=sizes();
+    $p('pkStage').innerHTML=`<div class="pkRow">${list.map((x,i)=>{const c=x.r?Object.assign({},x.c,{art:x.r}):x.c;
+      return `<button type="button" class="pkC${x.r?' rare':''}" data-i="${i}" style="animation-delay:${i*90}ms" aria-label="พลิกการ์ดใบที่ ${i+1}"><div class="pkIn"><div class="pkB"><img src="${BOXIMG[cur]}" alt=""><span>BOK</span></div><div class="pkF" ${x.r?`data-r="${x.r}"`:''}>${face(c,cw)}</div></div></button>`}).join('')}</div>`;
+    const cs=[...$p('pkStage').querySelectorAll('.pkC')];
+    const left=()=>cs.filter(b=>!b.classList.contains('up')).length;
+    const done=()=>{if(left())return;busy=false;bar([['pkAgain','เปิดอีกซอง','red pkGo'],['pkOther','‹ เลือกชุดอื่น']]);$p('pkAgain').onclick=()=>sealed(cur);$p('pkOther').onclick=gallery;$p('pkNote').textContent='กดค้างหรือกดซ้ำที่การ์ดเพื่อดูรายละเอียด'};
+    cs.forEach((b,i)=>{b.onclick=()=>{if(!b.classList.contains('up')){b.classList.add('up');try{if(typeof sfx==='function')sfx('draw')}catch(e){}done()}else{try{const x=list[i];showSheet(x.r?Object.assign({},x.c,{art:x.r}):x.c)}catch(e){}}}});
+    bar([['pkAll','เปิดทั้งหมด','red pkGo']]);
+    $p('pkNote').textContent='กดที่การ์ดทีละใบเพื่อพลิก';
+    $p('pkAll').onclick=()=>{cs.filter(b=>!b.classList.contains('up')).forEach((b,k)=>setTimeout(()=>b.click(),k*140))};
+    setTimeout(()=>{try{$p('pkAll').focus({preventScroll:true})}catch(e){}},60);
+  }
+  function gallery(){cur=null;busy=false;sec.classList.remove('opening');$p('pkStage').innerHTML='';
+    setTimeout(()=>{const b=sec.querySelector('.pkBx');try{b&&b.focus({preventScroll:true})}catch(e){}},40)}
+  function back(){if(sec.classList.contains('opening')){gallery();return true}show('#sMode');return true}
+  $p('pkBack').onclick=back;
+  $p('pkGrid').addEventListener('click',e=>{const b=e.target.closest('.pkBx');if(b)sealed(b.dataset.set)});
+  addEventListener('resize',()=>{if(sec.classList.contains('on'))sizes()});
+  document.addEventListener('keydown',e=>{if(!sec.classList.contains('on'))return;if(e.key==='Escape'||e.key==='Backspace'&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'')){e.preventDefault();back()}});
+  // ปุ่ม Back บนรีโมท Android TV
+  const _tvb=window.tvBack;window.tvBack=function(){if(sec.classList.contains('on'))return back();return _tvb?_tvb():false};
+
+  // ---- ปุ่มในหน้าเลือกโหมด ----
+  const bars=document.querySelector('#sMode .mbars');
+  if(bars&&!document.getElementById('goPack')){
+    const b=document.createElement('button');b.className='nv';b.id='goPack';b.type='button';
+    b.innerHTML=`<i class="rhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9"/></svg></i><span class="rhNv">เปิดซอง<small>OPEN PACK · ทุกชุด</small></span><i class="rhCh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></i>`;
+    const dk=document.getElementById('goDeck');if(dk&&dk.parentNode===bars)dk.after(b);else bars.appendChild(b);
+    b.addEventListener('click',()=>{gallery();show('#sPack');sizes();try{scrollTo(0,0)}catch(e){}});
+  }
+})();
+</script>
+<!-- pk:end -->
