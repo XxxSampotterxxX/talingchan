@@ -44,12 +44,14 @@ public class MainActivity extends Activity {
     private long lastBack = 0;
     private float dens = 1f;
     private final Handler h = new Handler(Looper.getMainLooper());
+    private Updater updater;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_FULLSCREEN);
         dens = getResources().getDisplayMetrics().density;
+        updater = new Updater(this);
 
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.rgb(5, 11, 26));
@@ -127,6 +129,7 @@ public class MainActivity extends Activity {
         super.onResume();
         hideSystemUi();
         web.onResume();
+        h.postDelayed(() -> { if (!isFinishing()) updater.onResume(); }, 3000); // เช็กอัพเดตแอป
     }
 
     @Override

@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths: ["android/**", ".github/workflows/android.yml"]
+  pull_request:
+    paths: ["android/**", ".github/workflows/android.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -38,10 +40,17 @@ jobs:
         working-directory: android
         run: gradle assembleRelease --no-daemon -Pvc=${{ github.run_number }} -Pvn=$(cat version.txt)
       - name: Publish (pre-release "tv" – ไม่กระทบระบบอัพเดทของ Windows)
+        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk BOK-TV.apk
           ls -la BOK-TV.apk
+          B=https://github.com/${{ github.repository }}/releases/download/tv
+          APK=${{ github.run_number }} APKN="$(cat android/version.txt)" B=$B node -e '
+            const fs=require("fs");const e=process.env;
+            const notes=fs.readFileSync("android/NOTES.md","utf8").split("\n").filter(l=>l.startsWith("- ")).slice(0,2).join("\n");
+            fs.writeFileSync("ota.json",JSON.stringify({apk:+e.APK,apkName:e.APKN,notes,apkUrl:e.B+"/BOK-TV.apk",apkSize:fs.statSync("BOK-TV.apk").size},null,1))'
+          cat ota.json
           gh release delete tv --yes --cleanup-tag 2>/dev/null || true
-          gh release create tv BOK-TV.apk --prerelease --title "Android TV $(cat android/version.txt)" --notes-file android/NOTES.md
+          gh release create tv BOK-TV.apk ota.json --prerelease --title "Android TV $(cat android/version.txt)" --notes-file android/NOTES.md

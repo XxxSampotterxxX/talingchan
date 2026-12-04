@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths: ["mobile/**", ".github/workflows/mobile.yml"]
+  pull_request:
+    paths: ["mobile/**", ".github/workflows/mobile.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -37,6 +39,7 @@ jobs:
         working-directory: mobile
         run: gradle assembleRelease --no-daemon -Pvc=$(cat apk.txt) -Pvn=$(cat version.txt)
       - name: Publish (pre-release "mobile" – ไม่กระทบระบบอัพเดทของ Windows)
+        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
